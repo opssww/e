@@ -724,7 +724,7 @@ function loadQuestion() {
                 if (savedAnswer.answer === opt) {
                     div.classList.add(savedAnswer.isCorrect ? 'correct' : 'wrong');
                 }
-                if (!savedAnswer.isCorrect && q.answer.toLowerCase().includes(opt.toLowerCase().trim())) {
+                if (!savedAnswer.isCorrect && q.answer.toLowerCase().trim() === opt.toLowerCase().trim()) {
                     div.classList.add('correct');
                 }
             } else {
@@ -801,8 +801,7 @@ function selectOption(selectedDiv, selectedText, correctText) {
     allOptions.forEach(opt => opt.classList.add('disabled'));
     
     // Check answer
-    const isCorrect = (selectedText.toLowerCase().trim() === correctText.toLowerCase().trim() || 
-                       correctText.toLowerCase().includes(selectedText.toLowerCase().trim()));
+    const isCorrect = (selectedText.toLowerCase().trim() === correctText.toLowerCase().trim());
     
     if (isCorrect) {
         selectedDiv.classList.add('correct');
@@ -813,7 +812,7 @@ function selectOption(selectedDiv, selectedText, correctText) {
         
         // Highlight correct option
         allOptions.forEach(opt => {
-            if (correctText.toLowerCase().includes(opt.textContent.toLowerCase().trim())) {
+            if (opt.textContent.toLowerCase().trim() === correctText.toLowerCase().trim()) {
                 opt.classList.add('correct');
             }
         });
