@@ -608,6 +608,17 @@ function switchScreen(screen) {
 function startQuiz() {
     currentQuestionIndex = 0;
     userAnswers = [];
+    
+    // Shuffle questions
+    questions.sort(() => Math.random() - 0.5);
+    
+    // Shuffle MCQ options
+    questions.forEach(q => {
+        if (q.type !== 'matching' && q.options) {
+            q.options.sort(() => Math.random() - 0.5);
+        }
+    });
+    
     loadQuestion();
     switchScreen(quizScreen);
 }
